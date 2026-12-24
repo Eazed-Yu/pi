@@ -467,10 +467,17 @@ describe("detectCapabilities", () => {
 		});
 	});
 
-	it("enables Alacritty capabilities for Zed", () => {
-		withEnv({ TERM_PROGRAM: "zed" }, () => {
-			assert.deepStrictEqual(detectCapabilities(), { images: null, trueColor: true, hyperlinks: true });
-		});
+	// #13636
+	it("enables hyperlinks without images in Zed and Winc", () => {
+		for (const termProgram of ["zed", "winc"]) {
+			withEnv({ TERM_PROGRAM: termProgram }, () => {
+				assert.deepStrictEqual(
+					detectCapabilities(),
+					{ images: null, trueColor: true, hyperlinks: true },
+					termProgram,
+				);
+			});
+		}
 	});
 
 	it("enables truecolor and hyperlinks for Windows Terminal outside multiplexers", () => {
